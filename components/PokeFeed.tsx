@@ -4,6 +4,7 @@ import { fetchPokemonPage, getId, imgUrl } from "@/lib/api";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import FavoriteButton from "./FavoriteButton";
 
 export default function PokeFeed() {
 
@@ -52,6 +53,7 @@ export default function PokeFeed() {
                                 className="mx-auto h-28"
                             />
                             <p className="capitalize font-semibold">#{id} {p.name}</p>
+                            <FavoriteButton name={p.name} />
                         </Link>
                     );
                 })}
