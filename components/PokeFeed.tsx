@@ -5,6 +5,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import FavoriteButton from "./FavoriteButton";
+import PokemonCard from "./PokemonCard";
 
 export default function PokeFeed() {
 
@@ -40,22 +41,7 @@ export default function PokeFeed() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {data.pages.flatMap((p) => p.results).map((p) => {
                     const id = getId(p.url);
-                    return (
-                        <Link
-                            key={id}
-                            href={`/pokemon/${p.name}`}
-                            className="rounded-xl border p-4 text-center hover:shadow-lg"
-                        >
-                            <img
-                                src={imgUrl(id)}
-                                alt={p.name}
-                                loading="lazy"
-                                className="mx-auto h-28"
-                            />
-                            <p className="capitalize font-semibold">#{id} {p.name}</p>
-                            <FavoriteButton name={p.name} />
-                        </Link>
-                    );
+                    return <PokemonCard id={id} name={p.name} />;
                 })}
             </div>
 
