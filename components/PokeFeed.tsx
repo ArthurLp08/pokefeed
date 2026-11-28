@@ -5,6 +5,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import PokemonCard from "./PokemonCard";
 import PokemonCardSkeleton from "./PokemonCardSkeleton";
+import PokemonGridSkeleton from "./PokemonGridSkeleton";
 
 export default function PokeFeed() {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, status } =
@@ -16,7 +17,7 @@ export default function PokeFeed() {
         last.next ? pages.length * 20 : undefined,
     });
 
-  const skeletonItems = Array.from({ length: 8 });
+
 
   const sentinel = useRef<HTMLDivElement>(null);
 
@@ -31,14 +32,7 @@ export default function PokeFeed() {
     return () => obs.disconnect();
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  if (status === "pending")
-    return (
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {skeletonItems.map((_, i) => {
-          return <PokemonCardSkeleton key={i} />;
-        })}
-      </div>
-    );
+  if (status === "pending") return <PokemonGridSkeleton/>;
   if (status === "error") return <p>Erro ao carregar.</p>;
 
   return (

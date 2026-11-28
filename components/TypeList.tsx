@@ -3,6 +3,7 @@
 import { fetchPokemonType, getId, imgUrl } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
+import PokemonGridSkeleton from "./PokemonGridSkeleton";
 
 export default function TypeList({ type }: { type: string }) {
     const { data, status, error } = useQuery({
@@ -10,7 +11,7 @@ export default function TypeList({ type }: { type: string }) {
         queryFn: () => fetchPokemonType(type),
     });
 
-    if (status === "pending") return <p>Carregando tipo {type}...</p>;
+    if (status === "pending") return <PokemonGridSkeleton/>;
     if (status === "error") return <p>Erro: {error.message}</p>;
 
     const pokemons = data.pokemon.map((p) => p.pokemon);
