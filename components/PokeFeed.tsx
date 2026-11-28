@@ -15,7 +15,6 @@ export default function PokeFeed() {
             getNextPageParam: (last, pages) => last.next ? pages.length * 20 : undefined,
 
         })
-        console.log({ status, data });
 
 
     const sentinel = useRef<HTMLDivElement>(null);
@@ -62,5 +61,5 @@ export default function PokeFeed() {
             {isFetchingNextPage && <p>Carregando mais...</p>}
         </>
     );
-    
+
 }
