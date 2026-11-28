@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import PokeFeed from "./PokeFeed";
 import PokemonSearch from "./PokemonSearch";
 import TypeFilter from "./TypeFilter";
 import TypeList from "./TypeList";
+import { useQueryState } from "nuqs";
 
 export default function PokeBrowser() {
-  const [type, setType] = useState<string | null>(null);
+  const [type, setType] = useQueryState("");
 
   return (
     <>

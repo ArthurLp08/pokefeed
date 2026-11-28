@@ -41,7 +41,7 @@ export default function PokeFeed() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {data.pages.flatMap((p) => p.results).map((p) => {
                     const id = getId(p.url);
-                    return <PokemonCard id={id} name={p.name} />;
+                    return <PokemonCard key={id} id={id} name={p.name} />;
                 })}
             </div>
 
