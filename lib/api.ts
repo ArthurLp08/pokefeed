@@ -16,6 +16,17 @@ export type Pokemon = {
     stats: { base_stat: number; stat: {name: string}}[];
 }
 
+export type PokemonTypeResponse = {
+  name: string;
+  pokemon: { pokemon: { name: string; url: string } }[];
+};
+
+export const POKEMON_TYPES = [
+  "normal", "fire", "water", "electric", "grass", "ice",
+  "fighting", "poison", "ground", "flying", "psychic", "bug",
+  "rock", "ghost", "dragon", "dark", "steel", "fairy",
+] as const;
+
 
 export async function fetchPokemonPage(offset: number, limit = 20) {
     const res = await fetch(`${BASE}/pokemon?limit=${limit}&offset=${offset}`);
@@ -35,3 +46,9 @@ export const getId = (url: string) => Number(url.split("/").filter(Boolean).pop(
 
 export const imgUrl = (id: number) =>
   `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+
+export async function fetchPokemonType(type: string) {
+  const res = await fetch(`${BASE}/type/${type}`);
+  if (!res.ok) throw new Error("Tipo não encontrado");
+  return res.json() as Promise<PokemonTypeResponse>;
+}
