@@ -21,6 +21,18 @@ export type PokemonTypeResponse = {
   pokemon: { pokemon: { name: string; url: string } }[];
 };
 
+export type PokemonSpeciesResponse = {
+  evolution_chain: {url: string}
+};
+
+export type EvolutionNode = {
+  species: {name: string}, evolves_to: EvolutionNode[];
+};
+
+export type PokemonEvolutionChainResponse = {
+  chain: EvolutionNode
+};
+
 export const POKEMON_TYPES = [
   "normal", "fire", "water", "electric", "grass", "ice",
   "fighting", "poison", "ground", "flying", "psychic", "bug",
@@ -51,4 +63,16 @@ export async function fetchPokemonType(type: string) {
   const res = await fetch(`${BASE}/type/${type}`);
   if (!res.ok) throw new Error("Tipo não encontrado");
   return res.json() as Promise<PokemonTypeResponse>;
+}
+
+export async function fetchPokemonSpecies(id: number) { 
+    const res = await fetch(`${BASE}/pokemon-species/${id}`);
+    if (!res.ok) throw new Error("Especie não encontrado");
+    return res.json() as Promise<PokemonSpeciesResponse>;
+}
+
+export async function fetchEvolutionChain(url: string) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Cadeia evolutiva não encontrada");
+  return res.json() as Promise<PokemonEvolutionChainResponse>;
 }
