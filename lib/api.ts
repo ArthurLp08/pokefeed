@@ -78,13 +78,13 @@ export async function fetchEvolutionChain(url: string) {
 }
 
 export function flattenChain(node: EvolutionNode): string[] {
-  let names:string[] = [];
-  let current: EvolutionNode | undefined = node;
+  let names:string[] = [node.species.name];
 
-  while (current){
-    names = [...names, current.species.name];
-    current = current.evolves_to[0];
-  }
+
+    for (let i = 0; i < node.evolves_to.length; i++) {
+      names = [...names, ...flattenChain(node.evolves_to[i])];
+
+    }
 
 
 
