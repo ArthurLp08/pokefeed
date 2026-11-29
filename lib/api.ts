@@ -76,3 +76,17 @@ export async function fetchEvolutionChain(url: string) {
   if (!res.ok) throw new Error("Cadeia evolutiva não encontrada");
   return res.json() as Promise<PokemonEvolutionChainResponse>;
 }
+
+export function flattenChain(node: EvolutionNode): string[] {
+  let names:string[] = [];
+  let current: EvolutionNode | undefined = node;
+
+  while (current){
+    names = [...names, current.species.name];
+    current = current.evolves_to[0];
+  }
+
+
+
+  return names;
+}
