@@ -35,7 +35,7 @@ export default function PokemonCard({id, name}: Props) {
         <div className="flex flex-col w-[50%]">
         <p className="capitalize font-semibold">#{id} {name}</p>
         {pokemon.data?.types.map((t) => {
-            return <label className="capitalize bg-[#ffffff3a] rounded-2xl mb-1">{t.type.name}</label>
+            return <label key={t.type.name} className="capitalize bg-[#ffffff3a] rounded-2xl mb-1">{t.type.name}</label>
         })}
         </div>
         <div className="flex flex-row w-[50%]">

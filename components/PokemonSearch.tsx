@@ -51,7 +51,7 @@ export default function PokemonSearch() {
           </p>
           {data?.types.map((t) => {
             return (
-              <label className="px-5 capitalize bg-[#ffffff3a] rounded-2xl mb-1">
+              <label key={t.type.name} className="px-5 capitalize bg-[#ffffff3a] rounded-2xl mb-1">
                 {t.type.name}
               </label>
             );
