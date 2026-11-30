@@ -25,7 +25,7 @@ export default function PokemonSearch() {
         value={term}
         onChange={(e) => setTerm(e.target.value)}
         placeholder="Buscar Pokémon pelo nome (ex.: pikachu)"
-        className="w-full rounded-lg border p-3"
+        className="w-full rounded-4xl bg-[#ccc] p-3"
       />
 
       {debouncedTerm && isFetching && <p className="mt-3">Buscando...</p>}
