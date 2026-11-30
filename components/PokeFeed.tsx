@@ -4,7 +4,6 @@ import { fetchPokemonPage, getId } from "@/lib/api";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import PokemonCard from "./PokemonCard";
-import PokemonCardSkeleton from "./PokemonCardSkeleton";
 import PokemonGridSkeleton from "./PokemonGridSkeleton";
 
 export default function PokeFeed() {

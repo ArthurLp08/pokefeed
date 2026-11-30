@@ -3,6 +3,7 @@
 import { fetchPokemon } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
+import EvolutionChain from "./EvolutionChain";
 
 export default function PokemonDetail({ name }: { name: string }) {
   const { data, isPending, error } = useQuery({
@@ -30,6 +31,8 @@ export default function PokemonDetail({ name }: { name: string }) {
           <li key={s.stat.name}>{s.stat.name}: {s.base_stat}</li>
         ))}
       </ul>
+
+      <EvolutionChain id={data.id}/>
     </main>
   );
 }

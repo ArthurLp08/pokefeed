@@ -83,7 +83,6 @@ export function flattenChain(node: EvolutionNode): string[] {
 
     for (let i = 0; i < node.evolves_to.length; i++) {
       names = [...names, ...flattenChain(node.evolves_to[i])];
-
     }
 
 
