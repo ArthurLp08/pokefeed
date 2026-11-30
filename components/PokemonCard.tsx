@@ -28,18 +28,27 @@ export default function PokemonCard({id, name}: Props) {
     <Link
         key={id}
         href={`/pokemon/${name}`}
-        className="rounded-xl border p-4 text-center hover:shadow-lg"
+        className="rounded-xl p-4 text-center hover:shadow-lg flex flex-row"
         onMouseEnter={prefetch}
         style={{backgroundColor:  color }}
     >
-        <img
+        <div className="flex flex-col w-[50%]">
+        <p className="capitalize font-semibold">#{id} {name}</p>
+        {pokemon.data?.types.map((t) => {
+            return <label className="capitalize bg-[#ffffff3a] rounded-2xl mb-1">{t.type.name}</label>
+        })}
+        </div>
+        <div className="flex flex-row w-[50%]">
+            <img
             src={imgUrl(id)}
             alt={name}
             loading="lazy"
             className="mx-auto h-28"
         />
-        <p className="capitalize font-semibold">#{id} {name}</p>
-        <FavoriteButton name={name} />
+                <FavoriteButton name={name} />
+        </div>
+
+
     </Link>
     );
 }
