@@ -27,13 +27,15 @@ const eevee: EvolutionNode = {
 };
 
 describe("flattenChain", () => {
-  it("devolve os nomes na ordem para uma cadeia linear", () => {
+  it("should return the names in order for a linear chain", () => {
     expect(flattenChain(charmander)).toEqual(["charmander", "charmeleon", "charizard"]);
   });
-  it("devolve apenas o pokemon (não tem evolução)", () => {
+
+  it("should return only the Pokémon itself when it has no evolutions", () => {
     expect(flattenChain(ditto)).toEqual(["ditto"]);
   });
-  it("devolve todas as evoluções (não tem ordem, pokemon com multiplas evoluções)", () => {
-    expect(flattenChain(eevee)).toEqual(["eevee","vaporeon", "jolteon", "flareon"])
-  })
+
+  it("should return the parent and all children, in order, when there are multiple evolutions", () => {
+    expect(flattenChain(eevee)).toEqual(["eevee", "vaporeon", "jolteon", "flareon"]);
+  });
 });
