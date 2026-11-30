@@ -39,6 +39,29 @@ export const POKEMON_TYPES = [
   "rock", "ghost", "dragon", "dark", "steel", "fairy",
 ] as const;
 
+export const TYPE_COLORS: Record<string, string> = {
+  normal: "#a8a77a",
+  fire: "#ee8130",
+  water: "#6390f0",
+  electric: "#f7d02c",
+  grass: "#7ac74c",
+  ice: "#96d9d6",
+  fighting: "#c22e28",
+  poison: "#a33ea1",
+  ground: "#e2bf65",
+  flying: "#a98ff3",
+  psychic: "#f95587",
+  bug: "#a6b91a",
+  rock: "#b6a136",
+  ghost: "#735797",
+  dragon: "#6f35fc",
+  dark: "#705746",
+  steel: "#b7b7ce",
+  fairy: "#d685ad",
+};
+
+export const DEFAULT_TYPE_COLOR = "#cccccc";
+
 
 export async function fetchPokemonPage(offset: number, limit = 20) {
     const res = await fetch(`${BASE}/pokemon?limit=${limit}&offset=${offset}`);
@@ -88,4 +111,8 @@ export function flattenChain(node: EvolutionNode): string[] {
 
 
   return names;
+}
+
+export function getTypeColor(type?: string): string {
+  return (type && TYPE_COLORS[type]) || DEFAULT_TYPE_COLOR;
 }
