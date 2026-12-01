@@ -60,7 +60,22 @@ export const TYPE_COLORS: Record<string, string> = {
   fairy: "#d685ad",
 };
 
+export const STAT_LABELS: Record<string, string> = {
+  hp: "HP",
+  attack: "Attack",
+  defense: "Defense",
+  "special-attack": "Sp. Atk",
+  "special-defense": "Sp. Def",
+  speed: "Speed",
+};
+
+export const MAX_STAT = 200;
+
 export const DEFAULT_TYPE_COLOR = "#cccccc";
+
+export function getStatLabel(name: string): string {
+  return STAT_LABELS[name] ?? name;
+}
 
 
 export async function fetchPokemonPage(offset: number, limit = 20) {
