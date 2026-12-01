@@ -1,10 +1,11 @@
 "use client";
 
-import { fetchPokemon } from "@/lib/api";
+import { fetchPokemon, getStatLabel } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import EvolutionChain from "./EvolutionChain";
 import { getTypeColor } from "@/lib/api";
+import StatBar from "./StatBar";
 
 export default function PokemonDetail({ name }: { name: string }) {
   const { data, isPending, error } = useQuery({
@@ -19,7 +20,10 @@ export default function PokemonDetail({ name }: { name: string }) {
 
   return (
     <main className="p-6 w-full mx-auto flex flex-col items-center">
-      <div className="max-w-5xl w-full flex flex-col items-center rounded-3xl mb-4" style={{ backgroundColor: color }}>
+      <div
+        className="max-w-5xl w-full flex flex-col items-center rounded-3xl mb-4"
+        style={{ backgroundColor: color }}
+      >
         <div className=" w-full px-16 py-2">
           <Link href="/" className="text-sm underline">
             ← Voltar
@@ -52,16 +56,20 @@ export default function PokemonDetail({ name }: { name: string }) {
           />
         </div>
       </div>
-      <div className="max-w-5xl w-full">
-      <ul className="space-y-1">
-        {data.stats.map((s) => (
-          <li key={s.stat.name}>
-            {s.stat.name}: {s.base_stat}
-          </li>
-        ))}
-      </ul>
-
-      <EvolutionChain id={data.id} />
+      <div className="max-w-5xl w-full flex flex-row">
+        <div className="mr-5">
+          <h1>Status</h1>
+          <ul className="space-y-1">
+            {data.stats.map((s) => (
+              <li className="flex flex-row items-center" key={s.stat.name}>
+                {getStatLabel(s.stat.name)}{" "}
+                <StatBar label={s.stat.name} value={s.base_stat} />{" "}
+                {s.base_stat}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <EvolutionChain id={data.id} />
       </div>
     </main>
   );

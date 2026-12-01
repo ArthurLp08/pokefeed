@@ -26,7 +26,8 @@ export type PokemonSpeciesResponse = {
 };
 
 export type EvolutionNode = {
-  species: {name: string}, evolves_to: EvolutionNode[];
+  species: { name: string; url: string };
+  evolves_to: EvolutionNode[];
 };
 
 export type PokemonEvolutionChainResponse = {
@@ -115,8 +116,8 @@ export async function fetchEvolutionChain(url: string) {
   return res.json() as Promise<PokemonEvolutionChainResponse>;
 }
 
-export function flattenChain(node: EvolutionNode): string[] {
-  let names:string[] = [node.species.name];
+export function flattenChain(node: EvolutionNode): { name: string; url: string }[] {
+  let names:{ name: string; url: string }[] = [node.species];
 
 
     for (let i = 0; i < node.evolves_to.length; i++) {

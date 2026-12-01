@@ -4,6 +4,8 @@ import {
   fetchEvolutionChain,
   fetchPokemonSpecies,
   flattenChain,
+  getId,
+  imgUrl,
 } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
@@ -26,17 +28,25 @@ export default function EvolutionChain({ id }: Props) {
     return <p>Carregando evoluções...</p>;
   if (species.error || chain.error) return <p>Evoluções indisponíveis.</p>;
 
-  const names = flattenChain(chain.data.chain);
-    return (
-  <ul>
-    <h1>Cadeia Evolutiva</h1>
-    {names.map((n) => (
-      <li key={n}>
-        <Link href={`/pokemon/${n}`} className="capitalize">
-          {n}
-        </Link>
-      </li>
-    ))}
-  </ul>
-  )
+  const stages = flattenChain(chain.data.chain);
+  return (
+    <ul>
+      <h1>Cadeia Evolutiva</h1>
+      <div className="flex flex-row">
+        {stages.map((s) => {
+          const id = getId(s.url);
+          return (
+            <div className="mr-5">
+              <li key={id}>
+                <Link href={`/pokemon/${s.name}`} className="capitalize">
+                  <img src={imgUrl(id)} alt={s.name} className="h-16" />
+                  {s.name}
+                </Link>
+              </li>
+            </div>
+          );
+        })}
+      </div>
+    </ul>
+  );
 }
