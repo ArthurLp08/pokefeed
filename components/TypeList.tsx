@@ -18,7 +18,7 @@ export default function TypeList({ type }: { type: string }) {
     const pokemons = data.pokemon.map((p) => p.pokemon);
 
     return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
       {pokemons.map((p) => {
         const id = getId(p.url);
         return <PokemonCard key={id} id={id} name={p.name}  />

@@ -36,7 +36,7 @@ export default function PokeFeed() {
 
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-4 gap-4">
         {data.pages
           .flatMap((p) => p.results)
           .map((p) => {
