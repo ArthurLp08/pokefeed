@@ -24,7 +24,7 @@ export default function PokemonDetail({ name }: { name: string }) {
         className="max-w-5xl w-full flex flex-col items-center rounded-3xl mb-4"
         style={{ backgroundColor: color }}
       >
-        <div className=" w-full px-16 py-2">
+        <div className="w-full px-3 md:px-16 py-2">
           <Link href="/" className="text-sm underline">
             ← Voltar
           </Link>
@@ -56,8 +56,8 @@ export default function PokemonDetail({ name }: { name: string }) {
           />
         </div>
       </div>
-      <div className="max-w-5xl w-full flex flex-row">
-        <div className="mr-5">
+      <div className="max-w-5xl w-full flex flex-col md:flex-row not-md:items-center not-md:text-center">
+        <div className="mr-5 w-full flex flex-col not-md:items-center">
           <h1>Status</h1>
           <ul className="space-y-1">
             {data.stats.map((s) => (

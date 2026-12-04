@@ -32,17 +32,15 @@ export default function EvolutionChain({ id }: Props) {
   return (
     <ul>
       <h1>Cadeia Evolutiva</h1>
-      <div className="flex flex-row">
+      <div className="grid grid-cols-2 lg:grid-cols-3  xl:grid-cols-3 gap-4">
         {stages.map((s) => {
           const id = getId(s.url);
           return (
-            <div className="mr-5">
-              <li key={id}>
+            <div key={id} className="mr-5 text-center">
                 <Link href={`/pokemon/${s.name}`} className="capitalize">
-                  <img src={imgUrl(id)} alt={s.name} className="h-16" />
+                  <img src={imgUrl(id)} alt={s.name} className="h-32 md:w-64 object-contain" />
                   {s.name}
                 </Link>
-              </li>
             </div>
           );
         })}
